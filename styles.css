@@ -133,21 +133,22 @@ body.is-locked {
     border-right: 3px solid #b8923a;
 }
 
-/* Enredadera floral completa al fondo sin cortes ni líneas divisoras */
+/* Fila continua del ramo floral en todo el lateral derecho, al fondo */
 .side-floral-right {
     position: fixed;
     top: 0;
     right: 0;
+    width: 220px;
     height: 100vh;
-    width: auto;
-    max-width: 240px;
-    object-fit: contain;
-    object-position: right center;
+    background-image: url("lateralderechorosa.png");
+    background-repeat: repeat-y;
+    background-position: right top;
+    background-size: 220px auto;
     pointer-events: none;
     z-index: 4;
-    opacity: 0.88;
-    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* Flor metálica asentada en la esquina inferior izquierda, detrás de recuadros */
@@ -168,17 +169,16 @@ body.is-locked {
     object-fit: contain;
 }
 
-/* Ajuste responsivo para teléfonos: flores completas, fundidas y detrás de las tarjetas */
+/* Ajuste responsivo para teléfonos: fila floral del mismo tamaño claro, difuminada y al fondo */
 @media (max-width: 768px) {
     .side-floral-right {
-        width: auto;
-        max-width: 115px;
+        width: 118px;
         height: 100vh;
-        object-fit: contain;
-        object-position: right center;
-        opacity: 0.6;
-        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0) 100%);
-        mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0) 100%);
+        background-size: 118px auto;
+        background-position: right top;
+        opacity: 0.72;
+        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0) 100%);
     }
 
     .floral-accent--bottom-left {
