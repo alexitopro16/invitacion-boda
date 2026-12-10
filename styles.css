@@ -133,6 +133,24 @@ body.is-locked {
     border-right: 3px solid #b8923a;
 }
 
+/* Flores del lado derecho replicadas arriba a la izquierda */
+.hero-top-left-floral {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 145px;
+    max-width: 36vw;
+    height: auto;
+    object-fit: contain;
+    transform: scaleX(-1);
+    pointer-events: none;
+    z-index: 12;
+    opacity: 0.85;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    -webkit-mask-image: radial-gradient(circle at 60% 45%, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(circle at 60% 45%, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0) 100%);
+}
+
 /* Fila continua del ramo floral en todo el lateral derecho, al fondo */
 .side-floral-right {
     position: fixed;
@@ -169,8 +187,16 @@ body.is-locked {
     object-fit: contain;
 }
 
-/* Ajuste responsivo para teléfonos: fila floral del mismo tamaño claro, difuminada y al fondo */
+/* Ajuste responsivo para teléfonos */
 @media (max-width: 768px) {
+    .hero-top-left-floral {
+        top: 14px;
+        left: 12px;
+        width: 112px;
+        max-width: 34vw;
+        opacity: 0.78;
+    }
+
     .side-floral-right {
         width: 118px;
         height: 100vh;
@@ -193,9 +219,10 @@ body.is-locked {
 .hero {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 24px;
+    padding: 24px 20px 28px;
     width: 100%;
     position: relative;
     z-index: 20;
@@ -207,11 +234,41 @@ body.is-locked {
     background: rgba(255, 255, 255, 0.98);
     border: 1px solid #dfc482;
     outline: 6px solid rgba(197, 160, 73, 0.12);
-    padding: 40px 28px 48px;
+    padding: 36px 26px 40px;
     border-radius: 22px;
     max-width: 460px;
     width: 100%;
     box-shadow: 0 16px 38px rgba(156, 122, 44, 0.12);
+}
+
+/* Flores blancas debajo de Ver Invitación */
+.hero-bottom-flowers {
+    position: relative;
+    z-index: 24;
+    width: min(360px, 88vw);
+    height: auto;
+    max-height: 128px;
+    object-fit: contain;
+    margin-top: 14px;
+    filter: drop-shadow(0 8px 14px rgba(120, 102, 65, 0.14));
+    transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease, margin 0.45s ease;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Al presionar Ver Invitación se quitan las flores de portada */
+body.invitation-opened .hero-bottom-flowers {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    max-height: 0;
+    margin-top: 0;
+    pointer-events: none;
+}
+
+body.invitation-opened .hero-top-left-floral {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .icon {
@@ -222,7 +279,7 @@ body.is-locked {
 }
 
 .doves-rings-img {
-    width: 165px;
+    width: 160px;
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 6px 12px rgba(143, 110, 34, 0.18));
@@ -274,7 +331,7 @@ body.is-locked {
     height: 1px;
     width: 90px;
     background: linear-gradient(90deg, transparent, #c5a049, transparent);
-    margin: 20px auto;
+    margin: 18px auto;
 }
 
 .quote {
@@ -283,7 +340,7 @@ body.is-locked {
     font-size: 0.96rem;
     color: #5c5652;
     line-height: 1.6;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
 }
 
 /* Botón principal */
@@ -528,7 +585,7 @@ footer {
     }
 
     .card {
-        padding: 32px 20px 38px;
+        padding: 30px 20px 34px;
     }
 
     .names {
@@ -536,7 +593,12 @@ footer {
     }
 
     .doves-rings-img {
-        width: 130px;
+        width: 125px;
+    }
+
+    .hero-bottom-flowers {
+        max-height: 108px;
+        margin-top: 10px;
     }
 }
 

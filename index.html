@@ -32,10 +32,13 @@
     <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
     <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
 
-    <!-- Fila floral en todo el lateral derecho al fondo -->
+    <!-- Flores del lado derecho replicadas arriba a la izquierda (se ocultan al abrir invitación) -->
+    <img src="lateralderechorosa.png" alt="" aria-hidden="true" class="hero-top-left-floral">
+
+    <!-- Fila continua del ramo floral en todo el lateral derecho, al fondo -->
     <div aria-hidden="true" class="side-floral-right"></div>
 
-    <!-- Flor metálica asentada en la esquina inferior izquierda -->
+    <!-- Flor metálica asentada en la esquina inferior izquierda, detrás de recuadros -->
     <img src="flormetalisquierda.png" alt="" aria-hidden="true" class="floral-accent floral-accent--bottom-left">
 
     <!-- Sección 1: Portada principal -->
@@ -50,6 +53,9 @@
             <p class="quote">“Dos caminos que se encuentran, un amor que se elige cada día y la alegría de compartir este comienzo con quienes más queremos.”</p>
             <button type="button" id="ver-invitacion-btn" class="btn">Ver Invitación</button>
         </div>
+
+        <!-- Flores blancas debajo de Ver Invitación (se ocultan al dar clic) -->
+        <img src="florescentro.png" alt="" aria-hidden="true" class="hero-bottom-flowers">
     </section>
 
     <!-- Sección 2: Invitación (Padres, Padrinos y Detalles) -->
@@ -213,6 +219,7 @@
         if (verInvitacionBtn) {
             verInvitacionBtn.addEventListener('click', () => {
                 document.body.classList.remove('is-locked');
+                document.body.classList.add('invitation-opened');
 
                 if (music) {
                     music.volume = 0.5;
