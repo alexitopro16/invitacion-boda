@@ -241,19 +241,20 @@ body.is-locked {
     box-shadow: 0 16px 38px rgba(156, 122, 44, 0.12);
 }
 
-/* Flores blancas debajo de Ver Invitación */
+/* Flores blancas pegadas al ras y a la medida del recuadro blanco */
 .hero-bottom-flowers {
     position: relative;
-    z-index: 24;
-    width: min(360px, 88vw);
+    z-index: 26;
+    width: 100%;
+    max-width: 460px;
     height: auto;
-    max-height: 128px;
+    max-height: 155px;
     object-fit: contain;
-    margin-top: 14px;
-    filter: drop-shadow(0 8px 14px rgba(120, 102, 65, 0.14));
+    margin-top: -8px;
+    filter: drop-shadow(0 8px 14px rgba(120, 102, 65, 0.16));
     transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease, margin 0.45s ease;
-    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
-    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* Al presionar Ver Invitación se quitan las flores de portada */
@@ -597,8 +598,8 @@ footer {
     }
 
     .hero-bottom-flowers {
-        max-height: 108px;
-        margin-top: 10px;
+        max-height: 138px;
+        margin-top: -6px;
     }
 }
 
