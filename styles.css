@@ -172,20 +172,20 @@ body.is-locked {
 @media (max-width: 768px) {
     .side-floral-right {
         width: auto;
-        max-width: 155px;
+        max-width: 115px;
         height: 100vh;
         object-fit: contain;
         object-position: right center;
-        opacity: 0.65;
-        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 40%, rgba(0, 0, 0, 0) 100%);
-        mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 40%, rgba(0, 0, 0, 0) 100%);
+        opacity: 0.6;
+        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0) 100%);
     }
 
     .floral-accent--bottom-left {
-        width: 130px;
+        width: 120px;
         bottom: 0;
         left: 4px;
-        opacity: 0.62;
+        opacity: 0.55;
     }
 }
 
@@ -489,11 +489,16 @@ body.is-locked {
 }
 
 footer {
-    padding: 32px 20px 60px;
-    color: #78716c;
-    font-size: 0.88rem;
+    padding: 24px 24px 56px;
+    margin: 12px auto 24px;
+    max-width: 480px;
+    color: #5c5652;
+    font-size: 0.9rem;
+    background: rgba(252, 248, 238, 0.86);
+    border-radius: 16px;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
     position: relative;
-    z-index: 20;
+    z-index: 22;
 }
 
 .footer-names {
