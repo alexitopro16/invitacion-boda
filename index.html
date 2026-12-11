@@ -168,9 +168,6 @@
                 <button type="button" id="toggle-music-btn" class="player-btn player-btn--play">
                     ▶ Reproducir
                 </button>
-                <button type="button" id="stop-music-btn" class="player-btn player-btn--stop">
-                    ■ Parar
-                </button>
             </div>
         </div>
     </footer>
@@ -184,7 +181,6 @@
         const verInvitacionBtn = document.getElementById('ver-invitacion-btn');
         const invitacionSection = document.getElementById('invitacion');
         const toggleMusicBtn = document.getElementById('toggle-music-btn');
-        const stopMusicBtn = document.getElementById('stop-music-btn');
 
         window.scrollTo(0, 0);
 
@@ -271,14 +267,6 @@
                     music.pause();
                     updateMusicButtons();
                 }
-            });
-        }
-
-        if (stopMusicBtn && music) {
-            stopMusicBtn.addEventListener('click', () => {
-                music.pause();
-                music.currentTime = 0;
-                updateMusicButtons();
             });
         }
 
