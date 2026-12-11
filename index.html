@@ -157,18 +157,45 @@
     <footer>
         <p class="footer-names">Jennifer <span class="amp">&</span> Daniel</p>
         <p>¡Gracias por ser parte de nuestra historia de amor!</p>
+
+        <!-- Reproductor y enlace de la canción hasta abajo -->
+        <div class="music-player-box" aria-label="Reproductor de música">
+            <p class="music-label">Música de la invitación:</p>
+            <a href="https://youtu.be/3n9ZFqAzU3Q?si=XnC4DzABlwdl66Fh" target="_blank" rel="noopener noreferrer" class="song-youtube-link">
+                Rest Of My Life — Bruno Mars
+            </a>
+            <div class="music-controls">
+                <button type="button" id="toggle-music-btn" class="player-btn player-btn--play">
+                    ▶ Reproducir
+                </button>
+                <button type="button" id="stop-music-btn" class="player-btn player-btn--stop">
+                    ■ Parar
+                </button>
+            </div>
+        </div>
     </footer>
 
     <audio id="bg-music" loop>
-        <source src="canon.mp3" type="audio/mpeg">
+        <source src="rest%20of%20my%20live.mp3" type="audio/mpeg">
     </audio>
 
     <script>
         const music = document.getElementById('bg-music');
         const verInvitacionBtn = document.getElementById('ver-invitacion-btn');
         const invitacionSection = document.getElementById('invitacion');
+        const toggleMusicBtn = document.getElementById('toggle-music-btn');
+        const stopMusicBtn = document.getElementById('stop-music-btn');
 
         window.scrollTo(0, 0);
+
+        function updateMusicButtons() {
+            if (!toggleMusicBtn || !music) return;
+            if (!music.paused) {
+                toggleMusicBtn.textContent = '❚❚ Pausar';
+            } else {
+                toggleMusicBtn.textContent = '▶ Reproducir';
+            }
+        }
 
         function initRevealObserver() {
             const items = document.querySelectorAll('.reveal-item');
@@ -223,7 +250,7 @@
 
                 if (music) {
                     music.volume = 0.5;
-                    music.play().catch(() => {});
+                    music.play().then(updateMusicButtons).catch(updateMusicButtons);
                 }
 
                 spawnDoves();
@@ -233,6 +260,31 @@
                     invitacionSection.scrollIntoView({ behavior: 'smooth' });
                 }
             });
+        }
+
+        if (toggleMusicBtn && music) {
+            toggleMusicBtn.addEventListener('click', () => {
+                music.volume = 0.5;
+                if (music.paused) {
+                    music.play().then(updateMusicButtons).catch(updateMusicButtons);
+                } else {
+                    music.pause();
+                    updateMusicButtons();
+                }
+            });
+        }
+
+        if (stopMusicBtn && music) {
+            stopMusicBtn.addEventListener('click', () => {
+                music.pause();
+                music.currentTime = 0;
+                updateMusicButtons();
+            });
+        }
+
+        if (music) {
+            music.addEventListener('play', updateMusicButtons);
+            music.addEventListener('pause', updateMusicButtons);
         }
     </script>
 </body>

@@ -545,16 +545,18 @@ body.invitation-opened .hero-top-left-floral {
 }
 
 footer {
-    padding: 24px 24px 56px;
+    padding: 24px 22px 48px;
     margin: 12px auto 24px;
     max-width: 480px;
+    width: calc(100% - 32px);
     color: #5c5652;
     font-size: 0.9rem;
-    background: rgba(252, 248, 238, 0.86);
-    border-radius: 16px;
-    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e3cb92;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(156, 122, 44, 0.08);
     position: relative;
-    z-index: 22;
+    z-index: 25;
 }
 
 .footer-names {
@@ -562,6 +564,77 @@ footer {
     font-size: 2.2rem;
     color: #8f6e22;
     margin-bottom: 4px;
+}
+
+/* Caja de reproducción y enlace a YouTube hasta abajo */
+.music-player-box {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #ebd9ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-label {
+    font-size: 0.78rem;
+    color: #78716c;
+    letter-spacing: 0.6px;
+}
+
+.song-youtube-link {
+    display: inline-block;
+    color: #1d6fe8;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: underline;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.song-youtube-link:hover {
+    color: #1353b8;
+}
+
+.music-controls {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-btn {
+    padding: 9px 18px;
+    border-radius: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.player-btn--play {
+    background-color: #b8923a;
+    border: 1px solid #b8923a;
+    color: #ffffff;
+}
+
+.player-btn--play:hover {
+    background-color: #9c7a2c;
+}
+
+.player-btn--stop {
+    background-color: #ffffff;
+    border: 1.5px solid #c5a049;
+    color: #6f5519;
+}
+
+.player-btn--stop:hover {
+    background-color: #fbf7ec;
 }
 
 @media (max-width: 480px) {
@@ -597,6 +670,15 @@ footer {
 
     .hero-bottom-flowers {
         margin-top: -10px;
+    }
+
+    .music-controls {
+        gap: 10px;
+    }
+
+    .player-btn {
+        padding: 9px 15px;
+        font-size: 0.76rem;
     }
 }
 
